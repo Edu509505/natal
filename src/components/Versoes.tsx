@@ -242,19 +242,20 @@ export function Versoes({ fotos = [], onContinuar }: VersoesProps) {
               <AnimatePresence mode="wait" custom={direcaoCarta}>
                 <motion.figure
                   key={cartaAtiva.id}
-                  custom={direcaoCarta}
-                  onClick={() =>
-                    irParaCarta(
-                      cartaAtual < tresFotos.length - 1 ? cartaAtual + 1 : 0,
-                      1,
-                    )
-                  }
-                  initial={(dir: 1 | -1) => ({
+                  onClick={() => {
+                    if (cartaAtual < tresFotos.length - 1) {
+                      irParaCarta(cartaAtual + 1, 1);
+                    } else {
+                      setLiberouFinal(true);
+                      dispararConfete();
+                    }
+                  }}
+                  initial={{
                     opacity: 0,
-                    x: dir * 130,
-                    rotate: dir * 10,
+                    x: direcaoCarta * 130,
+                    rotate: direcaoCarta * 10,
                     scale: 0.94,
-                  })}
+                  }}
                   animate={{
                     opacity: 1,
                     x: 0,
@@ -263,12 +264,12 @@ export function Versoes({ fotos = [], onContinuar }: VersoesProps) {
                         .rotate * 0.45,
                     scale: 1,
                   }}
-                  exit={(dir: 1 | -1) => ({
+                  exit={{
                     opacity: 0,
-                    x: dir * -130,
-                    rotate: dir * -12,
+                    x: direcaoCarta * -130,
+                    rotate: direcaoCarta * -12,
                     scale: 0.94,
-                  })}
+                  }}
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   className="bg-stone-100 text-stone-900 p-3.5 pb-6 rounded-sm shadow-[0_24px_60px_rgba(0,0,0,0.65)] border border-amber-100/50 cursor-pointer select-none"
                 >
