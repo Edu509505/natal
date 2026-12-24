@@ -45,7 +45,6 @@ export function App() {
   const mudancaRef = useRef<HTMLDivElement>(null);
   const polaroidesRef = useRef<HTMLDivElement>(null);
   const versoesRef = useRef<HTMLDivElement>(null);
-  const proximaRef = useRef<HTMLDivElement>(null);
   const encerramento = useRef<HTMLDivElement>(null);
 
   const liberarEtapa = (
